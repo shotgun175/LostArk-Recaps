@@ -11,7 +11,7 @@ Raid guides are a separate site: https://shotgun175.github.io/loa-guides/
 | Path | What it is |
 | --- | --- |
 | `site/` | The website. Everything in it is live, and nothing outside it is. |
-| `site/index.html`, `site/styles.css`, `site/img/` | The front page, its look for light and dark, and its pictures. |
+| `site/index.html`, `site/styles.css`, `site/img/` | The front page, its look for light and dark, and its pictures, plus the art for one guide's link preview. |
 | `site/vallzee/`, `site/part2-summary/`, `site/kr-part2/`, `site/winter-2026/`, `site/on-air-1120/`, `site/on-air-1106/`, `site/on-air-1029/` | The guides. Each folder has an `index.html`, the picture shown when its link is shared, and the pictures and clips it uses. |
 | `site/fonts/` | The fonts every page uses, with their licenses. Served from here, so no visitor data goes to a font service. |
 | `site/assets/` | Tab and home screen icons, and the picture shown when the site's link is shared. |
