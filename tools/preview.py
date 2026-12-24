@@ -1,7 +1,7 @@
 """Make a link preview picture (1200 by 630), the image shown when a page's address is shared.
 
-Usage, from the site's folder: python tools/preview.py             the front page's picture
-                               python tools/preview.py kr-part2    one guide's picture
+Usage, from the project's folder: python tools/preview.py             the front page's picture
+                                  python tools/preview.py kr-part2    one guide's picture
 Needs Chrome (set CHROME to its path if it is not found) and Pillow.
 """
 import html
@@ -20,7 +20,9 @@ from pathlib import Path
 
 from PIL import Image
 
-SITE = Path(__file__).resolve().parent.parent
+PROJECT = Path(__file__).resolve().parent.parent
+SITE = PROJECT / "site"  # what visitors see
+GUIDES = PROJECT / "tools" / "guides.json"
 FRONT = {"title": "Lost Ark<br>Recaps", "line": "Streams, showcases and patch notes in plain English", "art": "img/gate.webp", "size": 138, "at": "40% 30%"}
 PAGE = """<!DOCTYPE html><html lang="en"><meta charset="utf-8"><link rel="stylesheet" href="styles.css"><style>
 .top{{width:1200px;height:630px;display:grid;align-content:center;padding-left:72px}}
@@ -78,7 +80,7 @@ def make(address: str | None = None) -> Path:
     if address is None:
         view, out = FRONT, SITE / "assets" / "og-image.jpg"
     else:
-        guide = next(g for g in json.loads((SITE / "guides.json").read_text(encoding="utf-8")) if g["address"] == address)
+        guide = next(g for g in json.loads(GUIDES.read_text(encoding="utf-8")) if g["address"] == address)
         view = {"title": guide.get("preview_title") or html.escape(guide["title"]), "line": html.escape(guide["preview_line"]), "art": guide["art"], "size": 104,
                 "at": guide.get("art_position", "50% 20%")}
         out = SITE / address / "preview.jpg"
@@ -87,4 +89,4 @@ def make(address: str | None = None) -> Path:
 
 
 if __name__ == "__main__":
-    print("wrote", make(sys.argv[1] if len(sys.argv) > 1 else None).relative_to(SITE))
+    print("wrote", make(sys.argv[1] if len(sys.argv) > 1 else None).relative_to(PROJECT))

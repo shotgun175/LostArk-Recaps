@@ -1,0 +1,12 @@
+# Monthly updates for the actions in .github/workflows, which are pinned to exact versions.
+version: 2
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "monthly"
+    cooldown:
+      default-days: 7
+    groups:
+      actions:
+        patterns: ["*"]

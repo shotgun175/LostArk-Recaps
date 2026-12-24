@@ -1,7 +1,7 @@
 """Copy a finished guide into the site, or refresh one that is already here.
 
-Usage, from the site's folder: python tools/add_guide.py kr-part2 path/to/the/finished/index.html
-The guide needs an entry in guides.json first. Its img/ and media/ folders are copied from beside the finished page, or
+Usage, from the project's folder: python tools/add_guide.py kr-part2 path/to/the/finished/index.html
+The guide needs an entry in tools/guides.json first. Its img/ and media/ folders are copied from beside the finished page, or
 from another folder when you add its path at the end.
 What changes on the way in: link preview tags, fonts served from this site, a link back to the front page, and links
 between guides. Style comments and leftovers of the place the page was made in are taken out. Nothing on the site is
@@ -19,8 +19,8 @@ from pathlib import Path
 import preview
 
 SITE = preview.SITE
-OLD_LINKS = SITE / "docs" / "old-links.json"  # not in the repository: {"address": "where the guide used to be"}
-OWN_FOLDERS = {"assets", "docs", "fonts", "img", "tools"}
+OLD_LINKS = preview.PROJECT / "docs" / "old-links.json"  # not in the repository: {"address": "where the guide used to be"}
+OWN_FOLDERS = {"assets", "fonts", "img"}
 LIVE = "https://shotgun175.github.io/LostArk-Recaps/"
 BROWSER = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0 Safari/537.36"}
 FONT_LINK = re.compile(r'<link rel="stylesheet" href="(https://fonts\.googleapis\.com/[^"]+)">')
@@ -141,10 +141,10 @@ def missing(folder: Path) -> list[str]:
 
 def main(address: str, source: Path, files: Path) -> None:
     """Copy the guide in, then update links and make its preview picture."""
-    guides = json.loads((SITE / "guides.json").read_text(encoding="utf-8"))
+    guides = json.loads(preview.GUIDES.read_text(encoding="utf-8"))
     guide = next((g for g in guides if g["address"] == address), None)
     if guide is None:
-        sys.exit(f"Add {address} to guides.json first.")
+        sys.exit(f"Add {address} to tools/guides.json first.")
     if not re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", address) or address in OWN_FOLDERS:
         sys.exit(f"An address is lowercase letters, numbers and hyphens, and not one of: {', '.join(sorted(OWN_FOLDERS))}.")
     if any(p.resolve().is_relative_to(SITE) for p in (source, files)):
