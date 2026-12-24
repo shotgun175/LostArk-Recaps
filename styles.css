@@ -1,0 +1,115 @@
+/* Lost Ark Recaps front page. Colors follow the visitor's light or dark setting through light-dark(). */
+
+@font-face { font-family: Barlow; font-weight: 400; font-display: swap; src: url("fonts/barlow-400.woff2") format("woff2"); }
+@font-face { font-family: Barlow; font-weight: 600; font-display: swap; src: url("fonts/barlow-600.woff2") format("woff2"); }
+@font-face { font-family: Grenze; font-weight: 600; font-display: swap; src: url("fonts/grenze-600.woff2") format("woff2"); }
+
+:root {
+  color-scheme: light dark;
+  --page: light-dark(#f2f2f9, #121129);
+  --ink: light-dark(#1b1938, #eceafa);
+  --soft: light-dark(#55527a, #aeaace);
+  --link: light-dark(#453ab8, #bdb7ff);
+  --night: #17153a;
+  --gold: #ffd27a;
+  --step-1: light-dark(#dddbf3, #211f48);
+  --step-2: light-dark(#bcb7ea, #302b6b);
+  --step-3: light-dark(#2a2468, #453c9e);
+  --head: Grenze, "Iowan Old Style", Georgia, serif;
+  --body: Barlow, "Segoe UI", system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 400 18px/1.5 var(--body); overflow-x: clip; }
+h1, h2, h3, p { margin: 0; }
+h1, h2, h3 { font-family: var(--head); font-weight: 600; font-variant-numeric: lining-nums; text-wrap: balance; }
+h2 { font-size: clamp(34px, 3.6vw, 46px); line-height: 1.05; }
+p { text-wrap: pretty; }
+ol { list-style: none; margin: 0; padding: 0; }
+a { color: inherit; text-decoration: none; }
+a:focus-visible { outline: 3px solid var(--link); outline-offset: 3px; }
+.in { width: min(1120px, 100% - 2 * clamp(20px, 4vw, 48px)); margin-inline: auto; }
+
+/* Title: the gate opens on the right, the words sit in the dark beside it. */
+.top { position: relative; isolation: isolate; overflow: hidden; background: var(--night); color: #fff; }
+.top img {
+  position: absolute; z-index: -1; right: 0; top: 0; width: 74%; height: 100%;
+  object-fit: cover; object-position: 40% 30%;
+  -webkit-mask: linear-gradient(90deg, transparent, #000 52%); mask: linear-gradient(90deg, transparent, #000 52%);
+}
+.top .in { padding-block: clamp(72px, 9vw, 124px) clamp(64px, 8vw, 108px); }
+.top h1 { font-size: clamp(56px, 7.6vw, 104px); line-height: .9; letter-spacing: -.01em; }
+.top p { max-width: 31ch; margin-top: 22px; font-size: 21px; line-height: 1.42; color: #e2dff6; }
+.top .when { max-width: none; color: var(--gold); font-weight: 600; }
+
+/* The staircase: the wider the step, the more there is to read. */
+.steps { padding-top: clamp(48px, 6vw, 76px); }
+.steps ol { margin-top: 26px; }
+.step { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 32px; align-items: start; padding: 24px 28px 26px; }
+.step:focus-visible { position: relative; z-index: 1; }
+.step h3 { font-size: 32px; line-height: 1.05; }
+.step p { grid-column: 1 / -1; max-width: 52ch; }
+.step .len { padding-top: 7px; font-weight: 600; white-space: nowrap; }
+.step-1 { width: 58%; background: var(--step-1); }
+.step-2 { width: 79%; background: var(--step-2); }
+.step-3 {
+  position: relative; isolation: isolate; overflow: hidden; grid-template-columns: minmax(0, 1fr); align-content: end;
+  min-height: 300px; padding-block: 34px; background: var(--step-3); color: #fff;
+}
+.step-3 h3 { font-size: clamp(40px, 4.4vw, 56px); }
+.step-3 .len { order: -1; padding: 0; }
+.step-3 p { max-width: 44ch; }
+.step-3 img {
+  position: absolute; z-index: -1; right: 0; top: 0; width: 56%; height: 100%;
+  object-fit: cover; object-position: 50% 16%;
+  -webkit-mask: linear-gradient(90deg, transparent, #000 46%); mask: linear-gradient(90deg, transparent, #000 46%);
+}
+.step:hover h3, .row:hover h3 { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
+
+/* The streams, newest first. */
+.streams { padding-block: clamp(56px, 7vw, 92px) clamp(48px, 6vw, 80px); }
+.streams > p { margin-top: 8px; color: var(--soft); }
+.streams ol { display: grid; gap: 30px; margin-top: 30px; }
+.row { display: grid; grid-template-columns: 132px minmax(0, 1fr) 300px; gap: 0 32px; align-items: start; }
+.row time { padding-top: 3px; color: var(--link); font: 600 34px/1 var(--head); font-variant-numeric: lining-nums; white-space: nowrap; }
+.row h3 { font-size: 32px; line-height: 1.05; }
+.row p { max-width: 54ch; margin-top: 8px; }
+.row img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 8.4; object-fit: cover; }
+.row .high { object-position: 50% 12%; }
+
+footer { background: var(--night); color: #cfcbea; }
+footer .in { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 20px 48px; padding-block: 40px 52px; }
+footer p { max-width: 58ch; font-size: 16px; }
+footer nav { display: flex; flex-wrap: wrap; gap: 10px 28px; }
+footer nav a { padding-block: 9px; color: #fff; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+footer a:focus-visible { outline-color: var(--gold); }
+
+/* Phones and tablets: art moves above the words, so text never runs over the bright part of a picture. */
+@media (max-width: 900px) {
+  body { font-size: 17px; }
+  .top img {
+    width: 100%; height: 300px; object-position: 36% 40%;
+    -webkit-mask: linear-gradient(#000 45%, transparent); mask: linear-gradient(#000 45%, transparent);
+  }
+  .top .in { padding-block: 218px 40px; }
+  .top p { max-width: none; margin-top: 16px; font-size: 19px; }
+  .step { grid-template-columns: minmax(0, 1fr); padding: 20px 20px 22px; }
+  .step h3 { font-size: 29px; }
+  .step .len { order: -1; padding: 0; font-size: 16px; }
+  .step-1 { width: 80%; }
+  .step-2 { width: 90%; }
+  .step-3 { min-height: 0; padding-top: 226px; }
+  .step-3 h3 { font-size: 40px; }
+  .step-3 .len { font-size: inherit; }
+  .step-3 img {
+    width: 100%; height: 270px; object-position: 50% 10%;
+    -webkit-mask: linear-gradient(#000 56%, transparent); mask: linear-gradient(#000 56%, transparent);
+  }
+  .streams ol { gap: 34px; }
+  .row { grid-template-columns: minmax(0, 1fr) 116px; gap: 4px 16px; }
+  .row time { grid-column: 1 / -1; padding: 0; font-size: 27px; }
+  .row h3 { font-size: 27px; }
+  .row p { margin-top: 6px; }
+  .row img { margin-top: 5px; aspect-ratio: 1; }
+  footer .in { grid-template-columns: minmax(0, 1fr); }
+}

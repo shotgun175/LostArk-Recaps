@@ -1,0 +1,61 @@
+[
+  {
+    "address": "vallzee",
+    "title": "The Vallzee Special",
+    "description": "The official Global notes for Lost Ark's Part 2, for people who don't read notes. About 5 minutes, with nicknames, jokes and swearing included.",
+    "preview_line": "The official notes for people who don't read notes",
+    "art": "on-air-1106/media/slide-mount.webp",
+    "art_position": "100% 50%"
+  },
+  {
+    "address": "part2-summary",
+    "title": "Part 2: Summary",
+    "description": "The official Global notes for Lost Ark's Part 2, shortened: what changes, what happens to the gear and items you own, and what to do first.",
+    "preview_line": "What changes, what happens to your gear, what to do first",
+    "art": "img/gate.webp",
+    "art_position": "40% 30%"
+  },
+  {
+    "address": "kr-part2",
+    "title": "KR Part 2 patch notes",
+    "description": "Korean Lost Ark's Part 2 update of December 23, 2026, in English: gear, raids and systems, then every class, old number to new. Includes whether Global players should hone now or wait.",
+    "preview_line": "Every class, old number to new",
+    "art": "kr-part2/img/hero.webp",
+    "edge": "4vw,16px,50% - 620px"
+  },
+  {
+    "address": "winter-2026",
+    "title": "Winter LoA On 2026",
+    "description": "Lost Ark's Korean winter showcase of December 19, 2026, in English: Sacria, the Tracer class, companions, and everything planned through summer 2027, with translated slides and trailer clips.",
+    "preview_line": "Korea's winter showcase, in English",
+    "art": "winter-2026/media/v-city.webp",
+    "art_position": "50% 40%"
+  },
+  {
+    "address": "on-air-1120",
+    "title": "Lost Ark On Air 11.20",
+    "description": "Lost Ark's Korean stream of November 20, 2026, in English: how today's gear, bracelets, accessories, stones and gems carry over into Part 2. Ark Passive gets simpler and runes go away.",
+    "preview_title": "Lost Ark<br>On Air 11.20",
+    "preview_line": "How your gear carries over into Part 2",
+    "art": "img/1120.webp",
+    "art_position": "50% 20%"
+  },
+  {
+    "address": "on-air-1106",
+    "title": "Lost Ark On Air 11.6",
+    "description": "Lost Ark's Korean 8th anniversary stream of November 6, 2026, in English: Part 2 is not a reset, multi-crit stays, and characters outside your gold six earn bound gold.",
+    "preview_title": "Lost Ark<br>On Air 11.6",
+    "preview_line": "The 8th anniversary stream, in English",
+    "art": "on-air-1106/media/slide-wallpaper.webp",
+    "art_position": "50% 40%"
+  },
+  {
+    "address": "on-air-1029",
+    "title": "Lost Ark On Air 10.29",
+    "description": "Lost Ark's Korean stream of October 29, 2026, in English: a new director, four raids a year, and how your progress moves into Part 2.",
+    "preview_title": "Lost Ark<br>On Air 10.29",
+    "preview_line": "A new director, and how your progress moves into Part 2",
+    "art": "img/1029.webp",
+    "art_position": "50% 30%"
+  }
+]
