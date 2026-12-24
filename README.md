@@ -53,9 +53,9 @@ A guide is made somewhere else and copied in once it is finished. Never edit the
    python tools/add_guide.py my-guide path/to/finished/index.html
    ```
 
-   It copies the guide in, adds the link preview tags and a bar that leads back to the front page, saves the page's Google fonts in `site/fonts/`, and makes `site/my-guide/preview.jpg`. If something is missing, it stops before it changes the site. If it saves a font family that is new here, add that font's license to `site/fonts/`.
+   It copies the guide in, adds the link preview tags and a bar that leads back to the front page, saves the page's Google fonts in `site/fonts/`, and makes `site/my-guide/preview.jpg`. If one of the guide's pictures or clips is missing, it stops before it replaces the guide. The preview picture is made last: if that step fails, fix the cause and run the script again. If it saves a font family that is new here, add that font's license to `site/fonts/`.
 
-   If other guides link to an older address of this one, put it in `docs/old-links.json`, such as `{"my-guide": "https://example.com/old-page"}`, before you run the script. Those links then lead to the copy here. That file is not in the repository.
+   If other guides link to an older address of this one, make a `docs` folder with a file named `old-links.json` in it, such as `{"my-guide": "https://example.com/old-page"}`, before you run the script. Those links then lead to the copy here. Git ignores that folder, so the file stays on your computer.
 4. A new guide also needs a place on the front page, in `site/index.html`:
    - **A stream or showcase:** copy one `<li>` in the `streams` list and put it in date order, newest first. The picture goes in `site/img/`, about 640 pixels wide.
    - **A guide in the staircase:** the steps go from shortest to longest. `step-1` is the narrowest and `step-3` is the full-width one with art.
@@ -72,7 +72,7 @@ python tools/preview.py
 python tools/preview.py my-guide
 ```
 
-That only remakes the picture. The title and description beside it are in the `<head>` of `site/index.html` for the front page. For a guide, change them in `tools/guides.json` and run `tools/add_guide.py` again.
+Both need Chrome and Pillow. If Chrome is not found, set `CHROME` to its full path. They only remake the picture. The title and description beside it are in the `<head>` of `site/index.html` for the front page. For a guide, change them in `tools/guides.json` and run `tools/add_guide.py` again.
 
 Discord and other sites may show the old version for a while.
 
@@ -93,7 +93,7 @@ rm icon.png
 
 A change to `site/` that reaches `main` goes live by itself, usually within a minute or two. The step is `.github/workflows/publish.yml`: it uploads `site/` to GitHub Pages and nothing else. To publish again without a change, open **Actions**, then **Publish the site**, then **Run workflow**.
 
-In a copy of this repository, first open **Settings**, then **Pages**, and set the source to **GitHub Actions**. The site's address is written in the front page's `<head>` and as `LIVE` in `tools/add_guide.py`, so change both.
+In a copy of this repository, first open **Settings**, then **Pages**, and set the source to **GitHub Actions**. In a fork, also open **Actions** and allow workflows to run. The site's address is written in the `<head>` of the front page and of every guide, and as `LIVE` in `tools/add_guide.py`: replace it in all of them.
 
 Only `site/` is on the website, but every file in this repository is public.
 

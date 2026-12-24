@@ -4,10 +4,10 @@
 .claude/
 
 # Docs (private working notes)
-docs/
+/docs/
 
 # Build files the guides are made from (private)
-kits/
+/kits/
 
 # Browser verification snapshots (Playwright MCP)
 .playwright-mcp/
