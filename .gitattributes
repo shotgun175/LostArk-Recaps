@@ -1,0 +1,7 @@
+# The same bytes on every computer and on the live site.
+* text=auto eol=lf
+*.jpg binary
+*.mp4 binary
+*.png binary
+*.webp binary
+*.woff2 binary

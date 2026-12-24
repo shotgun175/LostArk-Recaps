@@ -1,0 +1,19 @@
+# The repo root is the live site: every tracked file is public.
+
+# Session infra
+.claude/
+
+# Docs (private working notes)
+docs/
+
+# Browser verification snapshots (Playwright MCP)
+.playwright-mcp/
+
+# Python tooling
+__pycache__/
+
+# OS and editor
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/
